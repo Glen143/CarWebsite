@@ -22,25 +22,3 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
-# Laravel Backend
-backend/vendor/
-backend/node_modules/
-backend/.env
-backend/storage/framework/
-backend/storage/logs/
-backend/storage/app/public/
-backend/bootstrap/cache/
-backend/public/hot
-backend/public/storage
-
-# React Frontend
-react-frontend/node_modules/
-react-frontend/build/
-react-frontend/.env
-react-frontend/.env*.local
-
-# General
-.DS_Store
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*

@@ -1,8 +1,21 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import PrimaryButton from '../components/PrimaryButton';
 import { carData } from '../data/carData';
 
-const OrderPage = ({ car, onHome, onExplore }) => {
+const carModels = carData.map(car => car.model);
+const states = [
+    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA",
+    "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",
+    "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ",
+    "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC",
+    "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"
+];
+
+const OrderPage = () => {
+    const location = useLocation();
+    const navigate = useNavigate();
+    const car = location.state?.car;
     const [formData, setFormData] = useState({
         fullName: '',
         email: '',
@@ -63,16 +76,6 @@ const OrderPage = ({ car, onHome, onExplore }) => {
         // Here you would typically send the data to your backend
     };
 
-    const carModels = carData.map(car => car.model);
-
-    const states = [
-        "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA",
-        "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",
-        "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ",
-        "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC",
-        "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"
-    ];
-
     if (submitSuccess) {
         return (
             <div className="min-h-screen bg-gray-900 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -93,13 +96,13 @@ const OrderPage = ({ car, onHome, onExplore }) => {
                         <div className="space-y-4">
                             <PrimaryButton
                                 label="Back to Home"
-                                onClick={onHome}
+                                onClick={() => navigate('/')}
                                 type="primary"
                                 className="w-full"
                             />
                             <PrimaryButton
                                 label="Browse More Cars"
-                                onClick={onExplore}
+                                onClick={() => navigate('/listing')}
                                 type="outline"
                                 className="w-full"
                             />

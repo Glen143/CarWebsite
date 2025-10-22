@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import PrimaryButton from './PrimaryButton';
 
-const Navbar = ({ onExplore, onOrder, onHome, currentPage }) => {
+const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const navItems = [
     {
@@ -32,7 +35,7 @@ const Navbar = ({ onExplore, onOrder, onHome, currentPage }) => {
     {
       id: 'listing',
       label: 'Browse Cars',
-      onClick: onExplore,
+      onClick: () => navigate('/listing'),
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
       )
@@ -49,7 +52,7 @@ const Navbar = ({ onExplore, onOrder, onHome, currentPage }) => {
 
     // Handle home click - go to home page AND scroll to top
     const handleHomeClick = () => {
-        onHome();
+        navigate('/');
         // Scroll to top after a brief delay to ensure page is loaded
         setTimeout(() => {
             scrollToTop();
@@ -58,7 +61,7 @@ const Navbar = ({ onExplore, onOrder, onHome, currentPage }) => {
 
     // Function to scroll to sections on the landing page
     const scrollToSection = (sectionId) => {
-        if (currentPage === 'home') {
+        if (location.pathname === '/') {
             // If we're on the home page, scroll to the section
             setTimeout(() => {
                 const element = document.getElementById(sectionId);
@@ -75,7 +78,7 @@ const Navbar = ({ onExplore, onOrder, onHome, currentPage }) => {
             }, 50);
         } else {
             // If we're on another page, go to home and then scroll
-            onHome();
+            navigate('/');
             setTimeout(() => {
                 const element = document.getElementById(sectionId);
                 if (element) {
@@ -101,7 +104,13 @@ const Navbar = ({ onExplore, onOrder, onHome, currentPage }) => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const isActive = (page) => currentPage === page;
+    const isActive = (itemId) => {
+        if (itemId === 'home' && location.pathname === '/') return true;
+        if (itemId === 'listing' && location.pathname === '/listing') return true;
+        // For section links, only show as active on the homepage
+        if (location.pathname === '/' && (itemId === 'models' || itemId === 'features')) return false; // Or some other logic
+        return false;
+    };
 
     return (
         <>
